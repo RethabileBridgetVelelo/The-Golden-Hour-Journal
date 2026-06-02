@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Hour // Daily Reflections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Vibrant Summer Palette --- */
+        :root {
+            --bg-warm: #fcf8f2;        /* Warm Sand/Cream */
+            --terracotta: #e2725b;     /* Primary Sun-kissed Accent */
+            --golden-hour: #ffb347;    /* Glow Gradient Component */
+            --sage-breeze: #9caf88;    /* Calm Earthy Balance */
+            --text-main: #2b221e;      /* Deep Earthy Brown instead of harsh black */
+            --text-muted: #7d726c;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --border-warm: rgba(226, 114, 91, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-warm);
+            /* Soft, organic radial glow simulating a summer sunset fading out */
+            background-image: 
+                radial-gradient(at 90% 10%, rgba(255, 179, 71, 0.15) 0px, transparent 40%),
+                radial-gradient(at 10% 90%, rgba(226, 114, 91, 0.1) 0px, transparent 40%);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- Main Layout Wrapper --- */
+        .journal-wrapper {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-warm);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 30px 60px rgba(74, 52, 41, 0.06), 
+                        0 2px 10px rgba(74, 52, 41, 0.02);
+        }
+
+        /* --- Editorial Header --- */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Form Input Spaces --- */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border-warm);
+            border-radius: 18px;
+            padding: 18px;
+            font-family: inherit;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            background: #ffffff;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 15px rgba(226, 114, 91, 0.08);
+        }
+
+        /* --- Mood Node Selector --- */
+        .mood-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .mood-cluster {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .mood-node {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-warm);
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .mood-node:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .mood-node.selected {
+            background: linear-gradient(135deg, var(--terracotta), var(--golden-hour));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(226, 114, 91, 0.2);
+            font-weight: 500;
+        }
+
+        /* --- Artistic Submit Button --- */
+        .submit-trigger {
+            width: 100%;
+            background: var(--text-main);
+            color: var(--bg-warm);
+            border: none;
+            outline: none;
+            padding: 16px;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .submit-trigger:hover {
+            background: var(--terracotta);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(226, 114, 91, 0.15);
+        }
+
+        /* --- Scrollable Past Feed --- */
+        .divider {
+            height: 1px;
+            background: var(--border-warm);
+            margin: 30px 0;
+        }
+
+        .feed-container {
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 5px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(226, 114, 91, 0.2) transparent;
+        }
+
+        .reflection-card {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(226, 114, 91, 0.08);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            animation: cardSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.75rem;
+        }
+
+        .card-date {
+            color: var(--text-muted);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .card-tag {
+            background: rgba(156, 175, 136, 0.15);
+            color: #5e6d50;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .card-body {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        /* --- Entry Card Keyframe Drop Animation --- */
+        @keyframes cardSlideIn {
+            0% { opacity: 0; transform: translateY(15px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="journal-wrapper">
+        <header>
+            <h1>Golden Hour</h1>
+            <p>// Sol reflections</p>
+        </header>
+
+        <div class="input-group">
+            <textarea id="journal-input" placeholder="Capture a peaceful thought, design layout idea, or coding break intention..."></textarea>
+        </div>
+
+        <span class="mood-label">Current State Vibrancy</span>
+        <div class="mood-cluster">
+            <div class="mood-node selected" data-mood="Breezy">Breezy</div>
+            <div class="mood-node" data-mood="Radiant">Radiant</div>
+            <div class="mood-node" data-mood="Grounded">Grounded</div>
+        </div>
+
+        <button class="submit-trigger" id="log-trigger">LOG REFLECTION</button>
+
+        <div class="divider"></div>
+
+        <div class="feed-container" id="feed-root">
+            </div>
+    </div>
+
+    <script>
+        const inputArea = document.getElementById('journal-input');
+        const moodNodes = document.querySelectorAll('.mood-node');
+        const logBtn = document.getElementById('log-trigger');
+        const feedRoot = document.getElementById('feed-root');
+
+        let activeMood = "Breezy";
+
+        // --- Mood Selection Matrix Loop ---
+        moodNodes.forEach(node => {
+            node.addEventListener('click', () => {
+                moodNodes.forEach(n => n.classList.remove('selected'));
+                node.classList.add('selected');
+                activeMood = node.getAttribute('data-mood');
+            });
+        });
+
+        // --- Render Engine UI Layout ---
+        function renderFeed() {
+            feedRoot.innerHTML = '';
+            // Fetch past logs array from storage or configure dynamic empty state array
+            const entries = JSON.parse(localStorage.getItem('solar_reflections')) || [];
+
+            if (entries.length === 0) {
+                feedRoot.innerHTML = `<p style="text-align: center; font-size: 0.85rem; color: var(--text-muted); font-style: italic; padding-top: 15px;">No logged thoughts for today yet.</p>`;
+                return;
+            }
+
+            entries.reverse().forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'reflection-card';
+                card.innerHTML = `
+                    <div class="card-meta">
+                        <span class="card-date">${item.date}</span>
+                        <span class="card-tag" style="${getTagStyles(item.mood)}">${item.mood}</span>
+                    </div>
+                    <div class="card-body">${item.text}</div>
+                `;
+                feedRoot.appendChild(card);
+            });
+        }
+
+        // Handle aesthetic colors inside tags based on mood select choice
+        function getTagStyles(mood) {
+            if (mood === 'Radiant') return 'background: rgba(226, 114, 91, 0.1); color: #bc4f39;';
+            if (mood === 'Grounded') return 'background: rgba(255, 179, 71, 0.15); color: #b77614;';
+            return 'background: rgba(156, 175, 136, 0.15); color: #5e6d50;';
+        }
+
+        // --- Handle Log Submission Action ---
+        logBtn.addEventListener('click', () => {
+            const txt = inputArea.value.trim();
+            if (!txt) return;
+
+            const entries = JSON.parse(localStorage.getItem('solar_reflections')) || [];
+            
+            // Format Timestamp
+            const now = new Date();
+            const dateString = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' @ ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+            const newEntry = {
+                text: txt,
+                mood: activeMood,
+                date: dateString
+            };
+
+            entries.push(newEntry);
+            localStorage.setItem('solar_reflections', JSON.stringify(entries));
+            
+            // Clean interface screen out
+            inputArea.value = '';
+            renderFeed();
+        });
+
+        // Initialize application window stack
+        window.addEventListener('DOMContentLoaded', renderFeed);
+    </script>
+</body>
+</html>
